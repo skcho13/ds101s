@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sungkyun Cho">
-<meta name="dcterms.date" content="2026-11-29">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>Regularization –  Intro to Data Science</title>
 <style>
@@ -495,7 +495,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 29, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -606,7 +606,16 @@ Important
 <li>파라미터가 작아지지만, 0이 되지는 않아, 모델의 해석이 용이하지는 않음</li>
 <li>shrinkage penalty 부분으로 인한 estimation에 대한 계산량의 증가가 거의 없도록 알고리즘 개발; 매우 효율적</li>
 </ul>
-<p><a href="images/ridge-bias-variance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/ridge-bias-variance.png" class="img-fluid" width="720"></a></p>
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><a href="images/ridge-bias-variance.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="그림 6.5. 모의 생성 데이터 세트에서 리지 회귀(ridge regression) 예측값의 편향 제곱(squared bias, 검은색), 분산(variance, 초록색), 테스트 평균제곱오차(test MSE, 보라색)를 \lambda와 || \hat{\beta}_{\lambda}^{R} ||/ ||\hat{\beta} ||의 함수로 나타낸 것이다. 수평 점선은 달성 가능한 최소 MSE를 나타낸다. 보라색 십자 표시는 MSE가 최소가 되는 리지 회귀 모형을 나타낸다."><img src="images/ridge-bias-variance.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="720" alt="그림 6.5. 모의 생성 데이터 세트에서 리지 회귀(ridge regression) 예측값의 편향 제곱(squared bias, 검은색), 분산(variance, 초록색), 테스트 평균제곱오차(test MSE, 보라색)를 \lambda와 || \hat{\beta}_{\lambda}^{R} ||/ ||\hat{\beta} ||의 함수로 나타낸 것이다. 수평 점선은 달성 가능한 최소 MSE를 나타낸다. 보라색 십자 표시는 MSE가 최소가 되는 리지 회귀 모형을 나타낸다."></a></p>
+</figure>
+</div>
+<figcaption><strong>그림 6.5.</strong> <em>모의 생성 데이터 세트에서 리지 회귀(ridge regression) 예측값의 편향 제곱(squared bias, 검은색), 분산(variance, 초록색), 테스트 평균제곱오차(test MSE, 보라색)를 <span class="math inline">\(\lambda\)</span>와 <span class="math inline">\(|| \hat{\beta}_{\lambda}^{R} ||/ ||\hat{\beta} ||\)</span>의 함수로 나타낸 것이다. 수평 점선은 달성 가능한 최소 MSE를 나타낸다. 보라색 십자 표시는 MSE가 최소가 되는 리지 회귀 모형을 나타낸다.</em></figcaption>
+</figure>
+</div>
 <div style="line-height: 1.5em; font-size: .9em">
 <p>Source: p.&nbsp;243, <em>An Introduction to Statistical Learning</em> by James, G., Witten, D., Hastie, T., &amp; Tibshirani, R.</p>
 </div>
