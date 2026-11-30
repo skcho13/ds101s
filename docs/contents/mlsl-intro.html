@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sungkyun Cho">
-<meta name="dcterms.date" content="2026-11-23">
+<meta name="dcterms.date" content="2026-11-30">
 
 <title>Machine/Statistical Learning –  Intro to Data Science</title>
 <style>
@@ -540,7 +540,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 23, 2026</p>
+      <p class="date">November 30, 2026</p>
     </div>
   </div>
   
@@ -769,7 +769,7 @@ Y: <em><strong>target/label</strong>, response, dependent variable, outcome vari
 </div>
 </div>
 </div>
-<p><span class="math inline">\(f\)</span>의 smoothing에 대한 여러 접근이 있음</p>
+<p><span class="math inline">\(\hat f\)</span>의 smoothing에 대한 여러 접근이 있음</p>
 <ul>
 <li>regualization, spline, kernel 등</li>
 </ul>
@@ -785,7 +785,8 @@ Artwork by <span class="citation" data-cites="allison_horst">@allison_horst</spa
 </div>
 </div>
 </div>
-<p>만약, 부리의 길이로 부리의 깊이를 예측한는 모형에 대해 <span class="math inline">\(\hat f\)</span>를 구한다면,</p>
+<p>만약, 부리의 길이로 부리의 깊이(두께)를 예측한는 모형에 대해 <span class="math inline">\(L_2\)</span> loss를 최소화하는 <span class="math inline">\(\hat f\)</span>를 구한다면 최적의 <span class="math inline">\(\hat f\)</span>는 조건부 평균:</p>
+<p><span class="math inline">\(\hat f(x) = E(Y|X=x)\)</span>; 가령, <span class="math inline">\(Ave(Y |X \in N(x))\)</span></p>
 <div id="cell-15" class="cell quarto-layout-panel" data-layout="[[1, 1, 1]]" data-execution_count="28">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
@@ -925,10 +926,7 @@ Expected Loss 분해
 </ul></li>
 <li><span class="math inline">\(f(x_i): P(Y = C_k|X=x_i)\)</span>가 최대인 클래스에 할당; 즉, <span class="math inline">\(f(x_i) = \underset{k}{\mathrm{argmax}}~ P(Y = C_k|X=x_i)\)</span>
 <ul>
-<li>Conditional class probabilities; 앞서 conditional mean <span class="math inline">\(E(Y|X)\)</span>에 대응
-<ul>
-<li>0-1 loss function하에 평균 손실(expected loss)를 최소로 함 (즉, 오류율을 최소로 함)</li>
-</ul></li>
+<li>0-1 loss function하에 평균 손실(expected loss)를 최소로 함 (이때, 평균 손실 = 오분류율: 아래 참고)</li>
 <li>더 일반화해서, 손실함수(loss function, <span class="math inline">\(L(C_j,C_k)\)</span>)를 정의해서 평균 손실(expected loss)을 최소로 하는 것으로 정의할 수 있음.
 <ul>
 <li><span class="math inline">\(f_L^{*}(x_i)= \underset{C_j}{\arg\min} \sum_{k=1}^{K} L(C_j,C_k)P(Y=C_k\mid X=x_i)\)</span></li>
@@ -947,7 +945,7 @@ Expected Loss 분해
 <p><strong>다시 Palmer 펭귄의 예에서</strong>,<br>
 이들의 부리 길이와 두께로 종(Adelie과 Gentoo)을 분류할 수 있는가?</p>
 <ul>
-<li>두 종의 어떻게 다른가?</li>
+<li>두 종은 어떻게 다른가?</li>
 <li>어떤 특징/특성(feature)이 종을 가장 잘 구분하는가?</li>
 </ul>
 <div id="cell-23" class="cell quarto-layout-panel" data-layout="[[1, 1]]" data-execution_count="19">
@@ -1057,19 +1055,22 @@ Gentoo         30       0</code></pre>
 <p>전통적 통계에서는 모집단(population)이라는 것을 상정하여, 일반화된 모형을 추론하고자 했음.</p>
 <ul>
 <li>이를 위해 모집단에 대한 여러 가정들이 필요했으며, 이를 통해 모집단에 대한 추론(inference)을 얻었음.</li>
-<li>관측치를 최대한 모두 사용하여 모형을 추정하고, 모집단에 대한 추론에 대해 수학적인 수정을 거침.</li>
+<li>관측치를 최대한 모두 사용하여 모형을 추정하고, 모집단에 대한 추론은 수학적/이론적 수정을 거침.</li>
 <li>Likelihood의 관점에서 최선의 모형을 선택하고, 모집단에 대한 가정을 기반으로 불확성을 추론함.</li>
 </ul>
 <p><strong>Resampling methods</strong><br>
-현대적인 관점에서는 가정없이 관찰된 데이터셋만으로 일반화할 수 있는 다른 접근 방식을 택함.<br>
+현대적인 관점에서 가정없이 관찰된 데이터셋만으로 일반화할 수 있는 다른 접근 방식을 택함:<br>
 1) 교차검증 (cross-validation), 2) 부트스트랩 (bootstrap)</p>
 <p><strong><em>1) 교차검증 (cross-validation)</em></strong></p>
 <ul>
-<li>데이터셋을 <strong>훈련셋(training set)</strong>과 <strong>테스트셋(test set)</strong>으로 나누어, 훈련셋으로 모델을 구축하고</li>
-<li>모델이 훈련/학습 과정에서 보지 못한 새로운 데이터셋인 테스트셋에서 얼마나 잘 작동하는지를 평가함.</li>
-<li>이는 모델이 얼마나 일반화(generalization)될 수 있는가를 평가하는 접근이라고 볼 수 있음.</li>
-<li>모델의 과적합을 조정하기 위해(bias-variance trade-off) 훈련셋을 다시 여러 개의 서브셋으로 나누어 <strong>교차검증(cross-validation)</strong>을 수행; <strong>검증셋(validation set)</strong></li>
-<li>실질적으로 테스트셋과 검증셋은 동일한 개념으로 어떻게 1) 훈련셋, 2) 검증셋, 3) 테스트셋으로 나누어 데이터를 이용할 것인지는 여러 상황을 고려해서 유연하게 적용하게 됨.</li>
+<li>데이터셋을 <strong>훈련셋(training set)</strong>과 <strong>테스트셋(test set)</strong>으로 나누어, 훈련셋으로 모델을 구축함.</li>
+<li>모델이 학습 과정에서 보지 못한 새로운 데이터인 테스트셋에서 얼마나 잘 작동하는지를 평가함.</li>
+<li>이는 모델의 <strong>일반화 성능(generalization performance)</strong>, 즉 새로운 데이터에 대한 예측 성능을 추정하는 접근임.</li>
+<li>한 번의 데이터 분할에 따른 성능 평가의 임의성을 줄이기 위해, 데이터를 여러 서브셋(folds)으로 나누고 훈련과 검증을 반복하는 <strong>교차검증(cross-validation)</strong>을 수행할 수 있음.</li>
+<li>교차검증은 모델의 일반화 성능을 추정하는 데 활용되며, 특히 모델의 복잡성을 조절하는 튜닝 파라미터(tuning-parameters 혹은 hyperparameters)를 결정하고 적절한 모델을 선택하는 데 활용됨 (<strong>bias-variance trade-off</strong>).</li>
+<li>교차검증을 통해 모델을 선택하는 경우, 검증셋(validation set)은 모델의 선택 과정에 관여하게 됨. 따라서 검증셋의 우연적 특성으로 인해 우연히 좋은 성능을 보이는 모델이 선택될 수 있으며, 이로 인해 일반화 성능이 과대평가될 수 있음: 일종의 검증셋에 대한 과적합</li>
+<li>그러므로 모델의 학습과 선택 과정에 모두 관여하지 않은 독립적인 <strong>테스트셋(test set)</strong>을 이용하여 최종 모델의 일반화 성능을 평가하는 것이 바람직함; 여전히 테스트셋의 우연성이 일반화 성능을 평가하는데 문제가 되지만, 독립된 테스트셋을 사용하면 적어도 편향된 모델을 선택하는 것을 방지할 수 있음.</li>
+<li>데이터의 크기와 분석 목적에 따라 훈련셋, 검증셋, 테스트셋을 구성하는 방식은 유연하게 적용할 수 있음. 다만 모델의 선택과 최종 성능 평가에 사용되는 데이터는 구분할 필요가 있음.</li>
 </ul>
 <p><a href="images/k-fold.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="images/k-fold.png" class="img-fluid" width="450"></a></p>
 <div class="callout callout-style-default callout-warning callout-titled" title="테스트셋의 의미">
@@ -1145,7 +1146,7 @@ Gentoo         30       0</code></pre>
 예를 들어, <a href="https://islp.readthedocs.io/en/latest/datasets/Auto.html">Automobile Data</a>(<code>auto</code>) (ISLP 패키지)에서 연비(<code>mpg</code>)를 마력(<code>horsepower</code>)로 예측하는 모델을 만든다면,</p>
 <ul>
 <li>훈련셋과 검증셋을 어떻게 선택하는지에 따라 결과가 바뀜</li>
-<li>훈련셋의 양을 얼마나 선택하는지에 따라 결과가 바뀜: 데이터가 작을 수록 모형의 적절성이 낮아짐</li>
+<li>훈련셋의 양을 얼마나 선택하는지에 따라 결과가 바뀜: 데이터가 적을수록 모형의 적절성이 낮아짐</li>
 <li>아래 그림; 어떻게 데이터셋을 나누느냐에 따라 결과가 달라짐</li>
 </ul>
 <p>이를 해결하기 위해 교차검증(cross-validation)을 사용</p>
@@ -1153,7 +1154,7 @@ Gentoo         30       0</code></pre>
 <li>다수의 훈련셋과 검증셋을 생성하여, 평균값으로 모형의 성능을 평가</li>
 <li>다양한 변형이 존재</li>
 </ul>
-<div id="cell-48" class="cell">
+<div id="cell-49" class="cell">
 <details class="code-fold">
 <summary>load packages</summary>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># numerical calculation &amp; data frames</span></span>
@@ -1182,7 +1183,7 @@ Gentoo         30       0</code></pre>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>matplotlib_inline.backend_inline.set_matplotlib_formats(<span class="st">"retina"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<div id="cell-50" class="cell" data-execution_count="41">
+<div id="cell-51" class="cell" data-execution_count="41">
 <details class="code-fold">
 <summary>code</summary>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install ISLP package</span></span>
@@ -1205,7 +1206,7 @@ Gentoo         30       0</code></pre>
 2    3436         11.00    70       1  </code></pre>
 </div>
 </div>
-<div id="cell-51" class="cell" data-execution_count="42">
+<div id="cell-52" class="cell" data-execution_count="42">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>auto_train, auto_valid <span class="op">=</span> train_test_split(auto, test_size<span class="op">=</span><span class="fl">.5</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -1220,7 +1221,7 @@ Gentoo         30       0</code></pre>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    p.add(so.Line(), so.PolyFit(i)).label(title<span class="op">=</span><span class="ss">f"M = </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">"</span>).show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="cell-52" class="cell quarto-layout-panel" data-layout="[1, 1, 1]" data-execution_count="43">
+<div id="cell-53" class="cell quarto-layout-panel" data-layout="[1, 1, 1]" data-execution_count="43">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
 <p><img src="mlsl-intro_files/figure-html/cell-32-output-1.png" class="img-fluid" width="630"></p>
@@ -1244,11 +1245,17 @@ Gentoo         30       0</code></pre>
 </div>
 </div>
 </div>
-<p><a href="images/validation-set-approach.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="images/validation-set-approach.png" class="img-fluid" width="750"></a></p>
-<div style="line-height: 1.5em; font-size: .9em">
-<p><em>Left: Validation error estimates for a single split into training and validation data sets. Right: The validation method was repeated ten times, each time using a different random split of the observations into a training set and a validation set. This illustrates the variability in the estimated test MSE that results from this approach.</em></p>
-<p>Source: p.&nbsp;204, An Introduction to Statistical Learning with Applications in Python</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/validation-set-approach.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="왼쪽: 데이터를 훈련 데이터 세트(training data set)와 검증 데이터 세트(validation data set)로 한 번 분할하여 얻은 검증 오차(validation error)의 추정값. 오른쪽: 검증 세트 방법(validation set approach)을 10회 반복하되, 매번 관측값을 훈련 세트와 검증 세트로 서로 다르게 무작위 분할하였다. 이는 이러한 접근법으로 인해 발생하는 테스트 평균제곱오차(test MSE) 추정값의 변동성(variability)을 보여준다."><img src="images/validation-set-approach.png" class="img-fluid figure-img" width="750" alt="왼쪽: 데이터를 훈련 데이터 세트(training data set)와 검증 데이터 세트(validation data set)로 한 번 분할하여 얻은 검증 오차(validation error)의 추정값. 오른쪽: 검증 세트 방법(validation set approach)을 10회 반복하되, 매번 관측값을 훈련 세트와 검증 세트로 서로 다르게 무작위 분할하였다. 이는 이러한 접근법으로 인해 발생하는 테스트 평균제곱오차(test MSE) 추정값의 변동성(variability)을 보여준다."></a></p>
+<figcaption><em>왼쪽: 데이터를 훈련 데이터 세트(training data set)와 검증 데이터 세트(validation data set)로 한 번 분할하여 얻은 검증 오차(validation error)의 추정값. 오른쪽: 검증 세트 방법(validation set approach)을 10회 반복하되, 매번 관측값을 훈련 세트와 검증 세트로 서로 다르게 무작위 분할하였다. 이는 이러한 접근법으로 인해 발생하는 테스트 평균제곱오차(test MSE) 추정값의 변동성(variability)을 보여준다.</em></figcaption>
+</figure>
 </div>
+<!-- ::: {style="line-height: 1.5em; font-size: .9em"}
+*왼쪽: 데이터를 훈련 데이터 세트(training data set)와 검증 데이터 세트(validation data set)로 한 번 분할하여 얻은 검증 오차(validation error)의 추정값. 오른쪽: 검증 세트 방법(validation set approach)을 10회 반복하되, 매번 관측값을 훈련 세트와 검증 세트로 서로 다르게 무작위 분할하였다. 이는 이러한 접근법으로 인해 발생하는 테스트 평균제곱오차(test MSE) 추정값의 변동성(variability)을 보여준다.*
+
+Source: p. 204, An Introduction to Statistical Learning with Applications in Python
+::: -->
 <p>교차검증의 예</p>
 <ul>
 <li>K-fold cross-validation: 데이터셋을 k개의 서브셋으로 나누어, k번의 모형평가를 수행</li>
@@ -1288,7 +1295,7 @@ Gentoo         30       0</code></pre>
 <p>k개의 훈련셋에서 각각에서 얻은 모델에 대해서 검증셋으로부터 모형의 평가치를 얻음: 주로 MSE(mean squared error)</p>
 <p>k-fold CV estimate: <span class="math inline">\(\displaystyle CV_{(k)} = \frac{1}{k} \sum_{i=1}^k MSE_i\)</span></p>
 <p>분류의 경우, misclassification error rate: <span class="math inline">\(\displaystyle CV_{(k)} = \frac{1}{k} \sum_{i=1}^k \frac{1}{n_i} \sum_{j=1}^{n_i} I(y_j \neq \hat y_j)\)</span></p>
-<div id="cell-55" class="cell" data-execution_count="50">
+<div id="cell-56" class="cell" data-execution_count="50">
 <details class="code-fold">
 <summary>code</summary>
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_validate, cross_val_score, KFold, ShuffleSplit</span>
@@ -1315,7 +1322,7 @@ MSEs: [15.98 15.84 18.39 25.88 18.71 23.58 23.58 23.83 11.19 14.88],
 Average: 19.185331419374968</code></pre>
 </div>
 </div>
-<div id="cell-56" class="cell" data-execution_count="51">
+<div id="cell-57" class="cell" data-execution_count="51">
 <details class="code-fold">
 <summary>code</summary>
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> ShuffleSplit(n_splits<span class="op">=</span><span class="dv">10</span>, test_size<span class="op">=</span><span class="fl">.2</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
@@ -1379,7 +1386,7 @@ Average: 16.32656735042881</code></pre>
 <span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"10-split Shuffle &amp; Split Cross-validation </span><span class="ch">\n</span><span class="st">with 20% test sets over 10 degrees of Polynomial"</span>)</span>
 <span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="cell-57" class="cell quarto-layout-panel" data-layout="[1, 1]" data-execution_count="52">
+<div id="cell-58" class="cell quarto-layout-panel" data-layout="[1, 1]" data-execution_count="52">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <p><img src="mlsl-intro_files/figure-html/cell-35-output-1.png" class="img-fluid" width="436"></p>
@@ -1425,7 +1432,7 @@ Average: 16.32656735042881</code></pre>
 <span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>plt.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="cell-58" class="cell quarto-layout-panel" data-layout="[1, 1]" data-execution_count="53">
+<div id="cell-59" class="cell quarto-layout-panel" data-layout="[1, 1]" data-execution_count="53">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <p><img src="mlsl-intro_files/figure-html/cell-36-output-1.png" class="img-fluid" width="425"></p>
@@ -1434,16 +1441,8 @@ Average: 16.32656735042881</code></pre>
 </div>
 <p><a href="https://scikit-learn.org/stable/modules/model_evaluation.html#">Scikit-learn: metrics and scoring</a></p>
 <p><em><strong>Bias-Variance Trade-off</strong>를 고려하여 <strong>test error</strong>가 최소가 되는 모델을 선택</em></p>
-<div class="quarto-figure quarto-figure-left">
-<figure class="figure">
-<figcaption>Test and training error as a function of model complexity</figcaption>
-<div class="quarto-figure quarto-figure-left">
-<figure class="figure">
-<p><a href="images/bias-variance-tradeoff2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Test and training error as a function of model complexity"><img src="images/bias-variance-tradeoff2.png" class="img-fluid quarto-figure quarto-figure-left figure-img" width="500" alt="Test and training error as a function of model complexity"></a></p>
-</figure>
-</div>
-</figure>
-</div>
+<p><em>&lt; Test and training error as a function of model complexity &gt;</em><br>
+<a href="images/bias-variance-tradeoff2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img src="images/bias-variance-tradeoff2.png" class="img-fluid quarto-figure quarto-figure-left" width="500"></a></p>
 <div style="line-height: 1.5em; font-size: .9em">
 <p>Source: p.&nbsp;38, <em>The Elements of Statistical Learning (2e)</em> by Hastie, T., Tibshirani, R., &amp; Friedman, J.</p>
 </div>
@@ -1464,7 +1463,7 @@ Average: 16.32656735042881</code></pre>
 <p><a href="images/bias-variance-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-25"><img src="images/bias-variance-3.png" class="img-fluid" width="450"></a></p>
 </div>
 <div class="column quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<p><em>Left: Data simulated from f, shown in black. Three estimates of f are shown: the linear regression line (orange curve), and two smoothing spline fits (blue and green curves). Right: Training MSE (grey curve), test MSE (red curve), and minimum possible test MSE over all methods (dashed line). Squares represent the training and test MSEs for the three fits shown in the left-hand panel.</em></p>
+<p><em>왼쪽: 함수 </em>\(f\)<em>로부터 모의 생성된 데이터가 검은색으로 표시되어 있다. </em>\(f\)<em>에 대한 세 가지 추정 결과, 즉 선형회귀직선(linear regression line, 주황색 곡선)과 두 가지 평활 스플라인 적합(smoothing spline fits, 파란색 및 초록색 곡선)이 제시되어 있다. 오른쪽: 훈련 평균제곱오차(training MSE, 회색 곡선), 테스트 평균제곱오차(test MSE, 빨간색 곡선), 그리고 모든 방법을 통틀어 달성할 수 있는 최소 테스트 평균제곱오차(점선)가 제시되어 있다. 사각형은 왼쪽 패널에 제시된 세 가지 적합 결과에 대한 훈련 및 테스트 평균제곱오차를 나타낸다.</em></p>
 </div>
 </div>
 </div>
@@ -1476,7 +1475,12 @@ Average: 16.32656735042881</code></pre>
 <li>보통 실제 test error rate보다 낮게 나오나(즉, 더 적합하게) 최적의 flexibility의 위치는 유사함</li>
 <li>참고로, 여기서 true error는 앞서 training/test set으로 나눈 그 test set을 의미하는 것이 아님!</li>
 </ul>
-<p><a href="images/cross-validation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26"><img src="images/cross-validation.png" class="img-fluid" width="700"></a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/cross-validation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-26" title="그림 5.6. 그림 2.9(왼쪽), 2.10(가운데), 2.11(오른쪽)의 모의 생성 데이터 세트(simulated data set)에 대한 테스트 평균제곱오차(test MSE)의 참값(true)과 추정값(estimated). 참 테스트 MSE(true test MSE)는 파란색으로, LOOCV (leave-one-out cross-validation, LOOCV)의 추정값은 검은색 점선으로, 10겹 교차검증(10-fold cross-validation)의 추정값은 주황색으로 표시되어 있다. 십자 표시는 각 MSE 곡선의 최솟값을 나타낸다."><img src="images/cross-validation.png" class="img-fluid figure-img" width="800" alt="그림 5.6. 그림 2.9(왼쪽), 2.10(가운데), 2.11(오른쪽)의 모의 생성 데이터 세트(simulated data set)에 대한 테스트 평균제곱오차(test MSE)의 참값(true)과 추정값(estimated). 참 테스트 MSE(true test MSE)는 파란색으로, LOOCV (leave-one-out cross-validation, LOOCV)의 추정값은 검은색 점선으로, 10겹 교차검증(10-fold cross-validation)의 추정값은 주황색으로 표시되어 있다. 십자 표시는 각 MSE 곡선의 최솟값을 나타낸다."></a></p>
+<figcaption>그림 5.6. <em>그림 2.9(왼쪽), 2.10(가운데), 2.11(오른쪽)의 모의 생성 데이터 세트(simulated data set)에 대한 테스트 평균제곱오차(test MSE)의 참값(true)과 추정값(estimated). 참 테스트 MSE(true test MSE)는 파란색으로, LOOCV (leave-one-out cross-validation, LOOCV)의 추정값은 검은색 점선으로, 10겹 교차검증(10-fold cross-validation)의 추정값은 주황색으로 표시되어 있다. 십자 표시는 각 MSE 곡선의 최솟값을 나타낸다.</em></figcaption>
+</figure>
+</div>
 <div style="line-height: 1.5em; font-size: .9em">
 <p>Source: <em>p.&nbsp;208, An Introduction to Statistical Learning with Applications in Python</em></p>
 </div>
@@ -1491,7 +1495,7 @@ Average: 16.32656735042881</code></pre>
 <li>최적의 flexibility를 선택한 후, 전체 training set으로 fitting한 모델을 선택 후</li>
 <li>test set으로 모델의 성능을 평가</li>
 </ul>
-<div id="cell-61" class="cell" data-execution_count="56">
+<div id="cell-62" class="cell" data-execution_count="56">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split, GridSearchCV</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> Pipeline</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2515,14 +2519,14 @@ function forceTheme(elementId) {
 forceTheme('sk-container-id-2');</script>
 </div>
 </div>
-<div id="cell-62" class="cell" data-execution_count="61">
+<div id="cell-63" class="cell" data-execution_count="61">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Best parameter!</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>grid_search.best_params_</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="61">
 <pre><code>{'poly__degree': 8}</code></pre>
 </div>
 </div>
-<div id="cell-63" class="cell" data-execution_count="58">
+<div id="cell-64" class="cell" data-execution_count="58">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Best estimator!</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>grid_search.best_estimator_</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="58">
@@ -3397,20 +3401,20 @@ forceTheme('sk-container-id-3');</script>
 </div>
 </div>
 <p><code>grid_search.cv_results_</code>에 교차검증의 여러 지표들이 포함되어 있음</p>
-<div id="cell-65" class="cell" data-execution_count="62">
+<div id="cell-66" class="cell" data-execution_count="62">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>grid_search.cv_results_[<span class="st">"mean_test_score"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="62">
 <pre><code>array([-24.82, -20.29, -20.37, -20.67, -20.2 , -20.32, -20.21, -20.05,
        -20.23, -21.  ])</code></pre>
 </div>
 </div>
-<div id="cell-66" class="cell" data-execution_count="63">
+<div id="cell-67" class="cell" data-execution_count="63">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>grid_search.cv_results_[<span class="st">"param_poly__degree"</span>].data</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="63">
 <pre><code>array([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])</code></pre>
 </div>
 </div>
-<div id="cell-67" class="cell" data-execution_count="64">
+<div id="cell-68" class="cell" data-execution_count="64">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>pd.options.display.max_rows <span class="op">=</span> <span class="dv">10</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>pd.DataFrame(</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    {</span>
@@ -3433,7 +3437,7 @@ forceTheme('sk-container-id-3');</script>
 </div>
 </div>
 <p>2차 다항함수로 충분하다고 판단하고, 전체 training set으로 다시 fitting한 후, test set으로 성능을 평가</p>
-<div id="cell-69" class="cell" data-execution_count="65">
+<div id="cell-70" class="cell" data-execution_count="65">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>mod_auto_best <span class="op">=</span> Pipeline([(<span class="st">"poly"</span>, PolynomialFeatures(<span class="dv">2</span>)), (<span class="st">"lm"</span>, LinearRegression())])</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>mod_auto_best.fit(X_train, y_train)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="65">
@@ -4306,7 +4310,7 @@ function forceTheme(elementId) {
 forceTheme('sk-container-id-4');</script>
 </div>
 </div>
-<div id="cell-70" class="cell" data-execution_count="66">
+<div id="cell-71" class="cell" data-execution_count="66">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># get root_mean_squared_error and median_absolute_error</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> root_mean_squared_error, median_absolute_error</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4329,7 +4333,7 @@ Median Absolute Error: 2.486</code></pre>
 <p>주어진 데이터셋으로부터 같은 사이즈의 데이터셋들을 중복을 허용해서 추출.<br>
 마치 새로운 표본들을 얻는 것과 같은 효과를 얻어, 표본들마다 모형이 어떻게 다르게 추정되는지를 파악함.</p>
 <p><a href="https://islp.readthedocs.io/en/latest/datasets/Carseats.html">Sales of Child Car Seats</a>(<code>Carseats</code>) 데이터셋으로 예를 들면,</p>
-<div id="cell-74" class="cell" data-execution_count="68">
+<div id="cell-75" class="cell" data-execution_count="68">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> ISLP <span class="im">import</span> load_data</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>carseats <span class="op">=</span> load_data(<span class="st">"Carseats"</span>)</span>
@@ -4346,7 +4350,7 @@ Median Absolute Error: 2.486</code></pre>
 2         12   Yes  Yes  </code></pre>
 </div>
 </div>
-<div id="cell-75" class="cell" data-execution_count="69">
+<div id="cell-76" class="cell" data-execution_count="69">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> carseats[[<span class="st">"Income"</span>, <span class="st">"Advertising"</span>, <span class="st">"Population"</span>, <span class="st">"Price"</span>, <span class="st">"Age"</span>]]</span>
@@ -5096,7 +5100,7 @@ function forceTheme(elementId) {
 forceTheme('sk-container-id-5');</script>
 </div>
 </div>
-<div id="cell-76" class="cell" data-execution_count="70">
+<div id="cell-77" class="cell" data-execution_count="70">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>params <span class="op">=</span> pd.DataFrame(lm_carseats.coef_, index<span class="op">=</span>X.columns, columns<span class="op">=</span>[<span class="st">"params"</span>])</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>params</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="70">
@@ -5108,7 +5112,7 @@ Price       -0.0574
 Age         -0.0490</code></pre>
 </div>
 </div>
-<div id="cell-78" class="cell" data-execution_count="72">
+<div id="cell-79" class="cell" data-execution_count="72">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.utils <span class="im">import</span> resample</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
@@ -5121,7 +5125,7 @@ Age         -0.0490</code></pre>
 <span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    params_new <span class="op">=</span> pd.DataFrame(lm_carseats.coef_, index<span class="op">=</span>X.columns, columns<span class="op">=</span>[<span class="ss">f"sample_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">"</span>])</span>
 <span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    params_boot <span class="op">=</span> pd.concat([params_boot, params_new], axis<span class="op">=</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="cell-79" class="cell" data-execution_count="73">
+<div id="cell-80" class="cell" data-execution_count="73">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>params_boot</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="73">
 <pre><code>             params  sample_0  sample_1  sample_2  sample_3  ...  sample_995  \
@@ -5142,7 +5146,7 @@ Age             -0.0486     -0.0535     -0.0394     -0.0375
 </div>
 </div>
 <p>1000개 표본에서 파라미터 추정치의 표준편차; <em>standard error</em></p>
-<div id="cell-81" class="cell" data-execution_count="74">
+<div id="cell-82" class="cell" data-execution_count="74">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>params_boot.std(axis<span class="op">=</span><span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="74">
 <pre><code>Income        0.0038
@@ -5157,7 +5161,7 @@ dtype: float64</code></pre>
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>params_boot.T.hist(bins<span class="op">=</span><span class="dv">30</span>, alpha<span class="op">=</span><span class="fl">.7</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">3</span>))</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="cell-83" class="cell quarto-layout-panel" data-layout="[3, 1]" data-execution_count="75">
+<div id="cell-84" class="cell quarto-layout-panel" data-layout="[3, 1]" data-execution_count="75">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 75.0%;justify-content: center;">
 <p><img src="mlsl-intro_files/figure-html/cell-53-output-1.png" class="img-fluid" width="689"></p>
@@ -5195,7 +5199,7 @@ Short version
 </div>
 </div>
 <p>선형회귀에서 OLS estimation 결과와 비교하면,</p>
-<div id="cell-87" class="cell" data-execution_count="76">
+<div id="cell-88" class="cell" data-execution_count="76">
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.formula.api <span class="im">import</span> ols</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>lm_carseats2 <span class="op">=</span> ols(<span class="st">"Sales ~ Income + Advertising + Population + Price + Age"</span>, data<span class="op">=</span>carseats).fit()</span>
