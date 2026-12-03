@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sungkyun Cho">
-<meta name="dcterms.date" content="2025-05-26">
+<meta name="dcterms.date" content="2026-12-03">
 
 <title>K-Nearest Neighbors –  Intro to Data Science</title>
 <style>
@@ -540,7 +540,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 26, 2025</p>
+      <p class="date">December 3, 2026</p>
     </div>
   </div>
   
@@ -595,7 +595,7 @@ window.Quarto = {
 </ul>
 <p>클래스 <span class="math inline">\(C_j\)</span>에 대해서,<br>
 <span class="math inline">\(\displaystyle P(Y = C_j|X=x) = \frac{1}{K} \sum_{i \in N_k} I(y_i = C_j)\)</span></p>
-<div class="quarto-layout-panel" style="line-height: 1.5em; font-size: .9em" data-layout="[2, 1]">
+<div class="quarto-layout-panel" data-layout="[2, 1]" style="line-height: 1.5em; font-size: .9em">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 66.7%;justify-content: center;">
 <p><a href="images/knn-decision-boundary.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/knn-decision-boundary.png" class="img-fluid"></a></p>
@@ -612,7 +612,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>다음과 같이 각 클래스에 속할 확률을 설정하여, 클래스 별로 100개씩의 데이터를 추출한 예를 보면 (simulated data),<br>
+<p>각 클래스에 대해 발생 확률 분포(<span class="math inline">\(P(X_1, X_2)\)</span>)가 주어졌을 때(true distribution), 클래스 별로 100개씩의 데이터를 추출한 예를 보면 (simulated data),<br>
 Bayes classifier가 되는 즉, <span class="math inline">\(P(Y=orange|X) = P(Y=blue|X)\)</span>인 <span class="math inline">\(X\)</span>을 찾을 수 있음 (=<span class="math inline">\(\frac{1}{2}\)</span>)<br>
 이를 <em>Bayes decision boundary</em>라고 함. (보라색 점선)</p>
 <p><a href="images/bayes-decision-boundary.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/bayes-decision-boundary.png" height="350"></a></p>
@@ -665,8 +665,8 @@ Bayes classifier가 되는 즉, <span class="math inline">\(P(Y=orange|X) = P(Y=
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/ESLII-fig2-7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="FIGURE 2.7. A simulation example, demonstrating the curse of dimensionality and its effect on MSE, bias and variance. The input features are uniformly distributed in [−1, 1]^p for p = 1,…, 10 The top left panel shows the target function (no noise) in \mathbb{R}: f(X) = e^{−8||X||^2}, and demonstrates the error that 1-nearest neighbor makes in estimating f(0). The training point is indicated by the blue tick mark. The top right panel illustrates why the radius of the 1-nearest neighborhood increases with dimension p. The lower left panel shows the average radius of the 1-nearest neighborhoods. The lower-right panel shows the MSE, squared bias and variance curves as a function of dimension p."><img src="images/ESLII-fig2-7.png" class="img-fluid figure-img" width="650" alt="FIGURE 2.7. A simulation example, demonstrating the curse of dimensionality and its effect on MSE, bias and variance. The input features are uniformly distributed in [−1, 1]^p for p = 1,…, 10 The top left panel shows the target function (no noise) in \mathbb{R}: f(X) = e^{−8||X||^2}, and demonstrates the error that 1-nearest neighbor makes in estimating f(0). The training point is indicated by the blue tick mark. The top right panel illustrates why the radius of the 1-nearest neighborhood increases with dimension p. The lower left panel shows the average radius of the 1-nearest neighborhoods. The lower-right panel shows the MSE, squared bias and variance curves as a function of dimension p."></a></p>
-<figcaption>FIGURE 2.7. <em>A simulation example, demonstrating the curse of dimensionality and its effect on MSE, bias and variance. The input features are uniformly distributed in <span class="math inline">\([−1, 1]^p\)</span> for <span class="math inline">\(p\)</span> = 1,…, 10 The top left panel shows the target function (no noise) in <span class="math inline">\(\mathbb{R}\)</span>: <span class="math inline">\(f(X) = e^{−8||X||^2}\)</span>, and demonstrates the error that 1-nearest neighbor makes in estimating <span class="math inline">\(f(0)\)</span>. The training point is indicated by the blue tick mark. The top right panel illustrates why the radius of the 1-nearest neighborhood increases with dimension <span class="math inline">\(p\)</span>. The lower left panel shows the average radius of the 1-nearest neighborhoods. The lower-right panel shows the MSE, squared bias and variance curves as a function of dimension <span class="math inline">\(p\)</span>.</em></figcaption>
+<p><a href="images/ESLII-fig2-7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="그림 2.7. 차원의 저주(curse of dimensionality)와 그것이 평균제곱오차(MSE), 편향(bias), 분산(variance)에 미치는 영향을 보여주는 시뮬레이션 예시이다. 입력 특성(input features)은 p=1,\ldots,10에 대해 [-1,1]^p에서 균등분포를 따른다. 왼쪽 상단 패널은 \mathbb{R}에서의 목표함수(target function, 잡음 없음) f(X)=e^{-8\|X\|^2}를 보여주며, 1-최근접 이웃(1-nearest neighbor) 방법으로 f(0)을 추정할 때 발생하는 오차를 보여준다. 훈련 데이터 점(training point)은 파란색 눈금 표시로 나타내었다. 오른쪽 상단 패널은 차원 p가 증가함에 따라 1-최근접 이웃 영역의 반경(radius)이 증가하는 이유를 보여준다. 왼쪽 하단 패널은 1-최근접 이웃 영역의 평균 반경을 보여준다. 오른쪽 하단 패널은 차원 p의 함수로서 평균제곱오차(MSE), 편향의 제곱(squared bias), 분산(variance)의 곡선을 보여준다."><img src="images/ESLII-fig2-7.png" class="img-fluid figure-img" width="650" alt="그림 2.7. 차원의 저주(curse of dimensionality)와 그것이 평균제곱오차(MSE), 편향(bias), 분산(variance)에 미치는 영향을 보여주는 시뮬레이션 예시이다. 입력 특성(input features)은 p=1,\ldots,10에 대해 [-1,1]^p에서 균등분포를 따른다. 왼쪽 상단 패널은 \mathbb{R}에서의 목표함수(target function, 잡음 없음) f(X)=e^{-8\|X\|^2}를 보여주며, 1-최근접 이웃(1-nearest neighbor) 방법으로 f(0)을 추정할 때 발생하는 오차를 보여준다. 훈련 데이터 점(training point)은 파란색 눈금 표시로 나타내었다. 오른쪽 상단 패널은 차원 p가 증가함에 따라 1-최근접 이웃 영역의 반경(radius)이 증가하는 이유를 보여준다. 왼쪽 하단 패널은 1-최근접 이웃 영역의 평균 반경을 보여준다. 오른쪽 하단 패널은 차원 p의 함수로서 평균제곱오차(MSE), 편향의 제곱(squared bias), 분산(variance)의 곡선을 보여준다."></a></p>
+<figcaption><strong>그림 2.7.</strong> <em>차원의 저주(curse of dimensionality)와 그것이 평균제곱오차(MSE), 편향(bias), 분산(variance)에 미치는 영향을 보여주는 시뮬레이션 예시이다. 입력 특성(input features)은 <span class="math inline">\(p=1,\ldots,10\)</span>에 대해 <span class="math inline">\([-1,1]^p\)</span>에서 균등분포를 따른다. 왼쪽 상단 패널은 <span class="math inline">\(\mathbb{R}\)</span>에서의 목표함수(target function, 잡음 없음) <span class="math inline">\(f(X)=e^{-8\|X\|^2}\)</span>를 보여주며, 1-최근접 이웃(1-nearest neighbor) 방법으로 <span class="math inline">\(f(0)\)</span>을 추정할 때 발생하는 오차를 보여준다. 훈련 데이터 점(training point)은 파란색 눈금 표시로 나타내었다. 오른쪽 상단 패널은 차원 <span class="math inline">\(p\)</span>가 증가함에 따라 1-최근접 이웃 영역의 반경(radius)이 증가하는 이유를 보여준다. 왼쪽 하단 패널은 1-최근접 이웃 영역의 평균 반경을 보여준다. 오른쪽 하단 패널은 차원 <span class="math inline">\(p\)</span>의 함수로서 평균제곱오차(MSE), 편향의 제곱(squared bias), 분산(variance)의 곡선을 보여준다.</em></figcaption>
 </figure>
 </div>
 <div style="line-height: 1.5em; font-size: .9em">
@@ -677,8 +677,8 @@ Bayes classifier가 되는 즉, <span class="math inline">\(P(Y=orange|X) = P(Y=
 KNN의 성능이 빠르게 떨어짐</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/knn-dimensionality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="FIGURE 3.20. Test MSE for linear regression (black dashed lines) and KNN(green curves) as the number of variables p increases. The true function is non-linear in the first variable, as in the lower panel in Figure 3.19, and does not depend on the additional variables. The performance of linear regression deteriorates slowly in the presence of these additional noise variables, whereas KNN’s performance degrades much more quickly as p increases."><img src="images/knn-dimensionality.png" class="img-fluid figure-img" width="700" alt="FIGURE 3.20. Test MSE for linear regression (black dashed lines) and KNN(green curves) as the number of variables p increases. The true function is non-linear in the first variable, as in the lower panel in Figure 3.19, and does not depend on the additional variables. The performance of linear regression deteriorates slowly in the presence of these additional noise variables, whereas KNN’s performance degrades much more quickly as p increases."></a></p>
-<figcaption>FIGURE 3.20. <em>Test MSE for linear regression (black dashed lines) and KNN(green curves) as the number of variables p increases. The true function is non-linear in the first variable, as in the lower panel in Figure 3.19, and does not depend on the additional variables. The performance of linear regression deteriorates slowly in the presence of these additional noise variables, whereas KNN’s performance degrades much more quickly as p increases.</em></figcaption>
+<p><a href="images/knn-dimensionality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="그림 3.20. 변수의 수 p가 증가함에 따른 선형회귀(linear regression, 검은색 점선)와 K-최근접 이웃(K-nearest neighbors; KNN, 녹색 곡선)의 테스트 평균제곱오차(test MSE). 참함수(true function)는 그림 3.19의 하단 패널에서와 같이 첫 번째 변수에 대해 비선형적이며, 추가된 변수들에는 의존하지 않는다. 이러한 추가적인 잡음 변수(noise variables)가 존재할 때 선형회귀의 성능은 서서히 저하되는 반면, KNN의 성능은 p가 증가함에 따라 훨씬 더 빠르게 저하된다."><img src="images/knn-dimensionality.png" class="img-fluid figure-img" width="700" alt="그림 3.20. 변수의 수 p가 증가함에 따른 선형회귀(linear regression, 검은색 점선)와 K-최근접 이웃(K-nearest neighbors; KNN, 녹색 곡선)의 테스트 평균제곱오차(test MSE). 참함수(true function)는 그림 3.19의 하단 패널에서와 같이 첫 번째 변수에 대해 비선형적이며, 추가된 변수들에는 의존하지 않는다. 이러한 추가적인 잡음 변수(noise variables)가 존재할 때 선형회귀의 성능은 서서히 저하되는 반면, KNN의 성능은 p가 증가함에 따라 훨씬 더 빠르게 저하된다."></a></p>
+<figcaption><strong>그림 3.20.</strong> <em>변수의 수 <span class="math inline">\(p\)</span>가 증가함에 따른 선형회귀(linear regression, 검은색 점선)와 K-최근접 이웃(K-nearest neighbors; KNN, 녹색 곡선)의 테스트 평균제곱오차(test MSE). 참함수(true function)는 그림 3.19의 하단 패널에서와 같이 첫 번째 변수에 대해 비선형적이며, 추가된 변수들에는 의존하지 않는다. 이러한 추가적인 잡음 변수(noise variables)가 존재할 때 선형회귀의 성능은 서서히 저하되는 반면, KNN의 성능은 <span class="math inline">\(p\)</span>가 증가함에 따라 훨씬 더 빠르게 저하된다.</em></figcaption>
 </figure>
 </div>
 <div style="line-height: 1.5em; font-size: .9em">
@@ -1289,7 +1289,7 @@ Plot validation curves
 <span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="cell-25" class="cell quarto-layout-panel" data-execution_count="25" data-layout="[[1, 1]]">
+<div id="cell-25" class="cell quarto-layout-panel" data-layout="[[1, 1]]" data-execution_count="25">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <p><img src="knn_files/figure-html/cell-15-output-1.png" class="img-fluid" width="575"></p>
@@ -1853,7 +1853,7 @@ weighted avg       0.95      0.94      0.94        86
 <span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
-<div id="cell-36" class="cell quarto-layout-panel" data-execution_count="35" data-layout="[[1, 1]]">
+<div id="cell-36" class="cell quarto-layout-panel" data-layout="[[1, 1]]" data-execution_count="35">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
 <p><img src="knn_files/figure-html/cell-25-output-1.png" class="img-fluid" width="535"></p>
@@ -2355,7 +2355,7 @@ C3          0   0   6</code></pre>
 <span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'1/K'</span>)</span>
 <span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Cross-validated accuracy'</span>)</span>
 <span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="cell-42" class="cell quarto-layout-panel" data-execution_count="41" data-layout="[2, 1]">
+<div id="cell-42" class="cell quarto-layout-panel" data-layout="[2, 1]" data-execution_count="41">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 66.7%;justify-content: center;">
 <p><img src="knn_files/figure-html/cell-31-output-1.png" class="img-fluid" width="576"></p>
